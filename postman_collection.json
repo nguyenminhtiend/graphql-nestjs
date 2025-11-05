@@ -1,0 +1,312 @@
+{
+  "info": {
+    "name": "NestJS GraphQL API",
+    "_postman_id": "12345678-1234-1234-1234-123456789abc",
+    "description": "Complete collection for testing NestJS + GraphQL API with in-memory data store",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Queries",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetAllUsers {\n  users {\n    id\n    name\n    email\n    age\n    createdAt\n  }\n}",
+                "variables": ""
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["graphql"]
+            },
+            "description": "Retrieves all users from the in-memory store"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetUserById($id: ID!) {\n  user(id: $id) {\n    id\n    name\n    email\n    age\n    createdAt\n  }\n}",
+                "variables": "{\n  \"id\": \"1\"\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["graphql"]
+            },
+            "description": "Retrieves a single user by ID. Change the ID in variables to test with different users."
+          },
+          "response": []
+        }
+      ],
+      "description": "GraphQL queries for reading data"
+    },
+    {
+      "name": "Mutations",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer your-secret-token",
+                "description": "Required for authentication"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation CreateUser($createUserInput: CreateUserInput!) {\n  createUser(createUserInput: $createUserInput) {\n    id\n    name\n    email\n    age\n    createdAt\n  }\n}",
+                "variables": "{\n  \"createUserInput\": {\n    \"name\": \"Alice Johnson\",\n    \"email\": \"alice@example.com\",\n    \"age\": 28\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["graphql"]
+            },
+            "description": "Creates a new user in the in-memory store. Modify the variables to create different users."
+          },
+          "response": []
+        },
+        {
+          "name": "Create User (Without Age)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer your-secret-token",
+                "description": "Required for authentication"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation CreateUser($createUserInput: CreateUserInput!) {\n  createUser(createUserInput: $createUserInput) {\n    id\n    name\n    email\n    age\n    createdAt\n  }\n}",
+                "variables": "{\n  \"createUserInput\": {\n    \"name\": \"Bob Wilson\",\n    \"email\": \"bob@example.com\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["graphql"]
+            },
+            "description": "Creates a user without age (optional field)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer your-secret-token",
+                "description": "Required for authentication"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation UpdateUser($updateUserInput: UpdateUserInput!) {\n  updateUser(updateUserInput: $updateUserInput) {\n    id\n    name\n    email\n    age\n    createdAt\n  }\n}",
+                "variables": "{\n  \"updateUserInput\": {\n    \"id\": \"1\",\n    \"name\": \"John Updated\",\n    \"email\": \"john.updated@example.com\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["graphql"]
+            },
+            "description": "Updates an existing user. All fields except 'id' are optional."
+          },
+          "response": []
+        },
+        {
+          "name": "Update User (Only Name)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer your-secret-token",
+                "description": "Required for authentication"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation UpdateUser($updateUserInput: UpdateUserInput!) {\n  updateUser(updateUserInput: $updateUserInput) {\n    id\n    name\n    email\n    age\n    createdAt\n  }\n}",
+                "variables": "{\n  \"updateUserInput\": {\n    \"id\": \"2\",\n    \"name\": \"Jane Updated\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["graphql"]
+            },
+            "description": "Updates only the name field of a user"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer your-secret-token",
+                "description": "Required for authentication"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation RemoveUser($id: ID!) {\n  removeUser(id: $id) {\n    id\n    name\n    email\n    age\n    createdAt\n  }\n}",
+                "variables": "{\n  \"id\": \"3\"\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["graphql"]
+            },
+            "description": "Deletes a user by ID. Returns the deleted user's data."
+          },
+          "response": []
+        }
+      ],
+      "description": "GraphQL mutations for creating, updating, and deleting data"
+    },
+    {
+      "name": "Error Handling",
+      "item": [
+        {
+          "name": "Get Non-Existent User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetUserById($id: ID!) {\n  user(id: $id) {\n    id\n    name\n    email\n  }\n}",
+                "variables": "{\n  \"id\": \"999\"\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["graphql"]
+            },
+            "description": "Tests error handling by requesting a non-existent user"
+          },
+          "response": []
+        },
+        {
+          "name": "Create User - Invalid Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation CreateUser($createUserInput: CreateUserInput!) {\n  createUser(createUserInput: $createUserInput) {\n    id\n    name\n    email\n  }\n}",
+                "variables": "{\n  \"createUserInput\": {\n    \"name\": \"Test User\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["graphql"]
+            },
+            "description": "Tests validation by creating a user without required email field"
+          },
+          "response": []
+        }
+      ],
+      "description": "Test cases for error handling and validation"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
